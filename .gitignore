@@ -1,0 +1,56 @@
+# macOS
+.DS_Store
+**/.DS_Store
+__MACOSX/
+
+# IDE
+.vscode/
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Local helper runtime files
+.dev-logs/
+.dev-pids/
+logs/
+*.log
+
+# Backend Maven / Java
+target/
+**/target/
+*.class
+*.jar
+*.war
+*.ear
+
+# Frontend Vite / Node
+node_modules/
+**/node_modules/
+phoenix-client/node_modules/
+
+dist/
+**/dist/
+phoenix-client/dist/
+phoenix-client/dist-ssr/
+
+phoenix-client/*.local
+phoenix-client/npm-debug.log*
+phoenix-client/yarn-debug.log*
+phoenix-client/yarn-error.log*
+phoenix-client/pnpm-debug.log*
+phoenix-client/lerna-debug.log*
+
+# Env files / secrets
+.env
+.env.*
+!.env.example
+
+phoenix-client/.env
+phoenix-client/.env.*
+!phoenix-client/.env.example
+
+# Temp/cache
+tmp/
+temp/
+.cache/

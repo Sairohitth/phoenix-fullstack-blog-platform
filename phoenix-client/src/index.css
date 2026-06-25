@@ -1,0 +1,260 @@
+@import "tailwindcss";
+
+@layer utilities {
+  /* Fade-in animation */
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-fade-in {
+    animation: fade-in 0.6s ease-out;
+  }
+
+  /* Slide-up animation */
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.5s ease-out;
+  }
+
+  /* Shake animation for errors */
+  @keyframes shake {
+    0%, 100% {
+      transform: translateX(0);
+    }
+    10%, 30%, 50%, 70%, 90% {
+      transform: translateX(-5px);
+    }
+    20%, 40%, 60%, 80% {
+      transform: translateX(5px);
+    }
+  }
+
+  .animate-shake {
+    animation: shake 0.5s ease-in-out;
+  }
+
+  /* Blob animation for backgrounds */
+  @keyframes blob {
+    0% {
+      transform: translate(0px, 0px) scale(1);
+    }
+    33% {
+      transform: translate(30px, -50px) scale(1.1);
+    }
+    66% {
+      transform: translate(-20px, 20px) scale(0.9);
+    }
+    100% {
+      transform: translate(0px, 0px) scale(1);
+    }
+  }
+
+  .animate-blob {
+    animation: blob 7s infinite;
+  }
+
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+
+  /* Line clamp utilities */
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+  }
+}
+
+/* Smooth scrolling */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply antialiased;
+  }
+}
+
+html {
+  color-scheme: light;
+}
+
+html body {
+  background-color: #f9fafb;
+  color: #111827;
+}
+
+:root.dark {
+  color-scheme: dark;
+}
+
+:root.dark body {
+  background-color: #0b1220;
+  color: #e2e8f0;
+}
+
+.dark .dark-mode-nav {
+  background-image: linear-gradient(90deg, #0f172a, #1e293b, #0f172a);
+}
+
+.dark .dark-mode-toggle {
+  background-color: rgba(15, 23, 42, 0.6);
+  border-color: rgba(148, 163, 184, 0.4);
+}
+
+/* Scrollbar — thin, rounded, iOS-style auto-hide */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Thumb invisible by default; fades in via class added by JS */
+::-webkit-scrollbar-thumb {
+  background: transparent;
+  border-radius: 9999px;
+  transition: background 0.2s ease;
+}
+
+/* ---- Light mode ---- */
+/* Page-level scrollbar (html's own) */
+html.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.65);
+}
+html.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: rgba(51, 65, 85, 0.9);
+}
+/* Overflow scrollbars inside the page */
+.is-scrolling ::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.65);
+}
+.is-scrolling ::-webkit-scrollbar-thumb:hover {
+  background: rgba(51, 65, 85, 0.9);
+}
+
+/* ---- Dark mode ---- */
+:root.dark.is-scrolling::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+}
+:root.dark.is-scrolling::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.85);
+}
+:root.dark .is-scrolling ::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.55);
+}
+:root.dark .is-scrolling ::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.85);
+}
+
+/* Firefox — no transition support, just show/hide */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+html.is-scrolling,
+html.is-scrolling * {
+  scrollbar-color: rgba(71, 85, 105, 0.65) transparent;
+}
+:root.dark.is-scrolling,
+:root.dark.is-scrolling * {
+  scrollbar-color: rgba(148, 163, 184, 0.55) transparent;
+}
+
+.quill-editor .ql-toolbar {
+  border-top-left-radius: 0.75rem;
+  border-top-right-radius: 0.75rem;
+  border-color: #e5e7eb;
+  background-color: #ffffff;
+}
+
+.dark .quill-editor .ql-toolbar {
+  border-color: #475569;
+  background-color: #1e293b;
+}
+
+.dark .quill-editor .ql-toolbar .ql-stroke {
+  stroke: #e2e8f0 !important;
+}
+
+.dark .quill-editor .ql-toolbar .ql-fill {
+  fill: #e2e8f0 !important;
+}
+
+.dark .quill-editor .ql-toolbar.ql-snow .ql-picker-label {
+  color: #e2e8f0;
+}
+
+.dark .quill-editor .ql-toolbar.ql-snow button:hover,
+.dark .quill-editor .ql-toolbar.ql-snow button:focus,
+.dark .quill-editor .ql-toolbar.ql-snow button.ql-active,
+.dark .quill-editor .ql-toolbar.ql-snow .ql-picker-label:hover,
+.dark .quill-editor .ql-toolbar.ql-snow .ql-picker-item:hover,
+.dark .quill-editor .ql-toolbar.ql-snow .ql-picker-item.ql-selected {
+  color: #1e293b;
+}
+
+.quill-editor .ql-container {
+  border-bottom-left-radius: 0.75rem;
+  border-bottom-right-radius: 0.75rem;
+  border-color: #e5e7eb;
+  background-color: #ffffff;
+}
+
+.dark .quill-editor .ql-container {
+  border-color: #475569;
+  background-color: #0f172a;
+}
+
+.dark .quill-editor .ql-editor {
+  color: #e2e8f0;
+}
+
+.dark .quill-editor .ql-editor.ql-blank::before {
+  color: #94a3b8;
+}
+
+.quill-editor .ql-editor {
+  min-height: 300px;
+  font-size: 1rem;
+  line-height: 1.75;
+  color: #111827;
+}
+
+.quill-editor .ql-editor.ql-blank::before {
+  color: #d1d5db;
+}
+
+
